@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Digital Clock</title>
+    <style>
+        body { 
+            margin: 0;
+            padding: 0;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background: linear-gradient(to right, );
+            text-align: center;
+
+        }
+
+        h1 {
+            color:blanchedalmond;
+            margin-top: 50px;
+            font-size: 40px;
+            text-shadow: 2px 2px 5px rgb(red, green, blue);
+        }
+        .clock {
+            margin-top: 40px;
+            font-size: 60px;
+            font-weight: bold;
+            color:rgba(175, 167, 149, 0.718);
+            background:gainsboro;
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow:rgb(red, green, blue);
+            transition: 0.4s;
+        }
+        .clock:hover {
+            transform: scale(1.1);
+            background:rgb(126, 185, 154);
+        }
+        
+        p {
+            color: white;
+            font-size: 18px
+        }
+    </style>
+</head>
+<body>
+    <h1>My Digital clock</h1>
+    <p>watch fow javascript updates time evey second!   </p>
+
+    <div id="MyclockDisplay" class="clock"></div> 
+
+    <script>
+        function showTime() {
+            var date = new Date();
+            var h = date.getHours();
+            var m = date.getMinutes();
+            var s = date.getSeconds();
+            var session = "AM";
+
+
+            if (h == 0) {
+                h = 12;
+            }
+
+            if (h > 12) {
+                h = h - 12;
+                session = "PM";
+            }
+
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+            var time = h + ":" + m + ":" + s + " " + session;
+            document.getElmentById("MyClockDisplay").innerText = time;
+            setTImeout(showTime, 1000);
+        }
+
+        showTime();
+    </script>
+</body>
+</html>
